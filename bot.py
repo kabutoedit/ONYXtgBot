@@ -78,7 +78,7 @@ async def button_handler(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
             "📞 *Свяжитесь с нами:*\n\n"
             "Менеджер: @nikolayFrontEnd\n"
             "Телефон: +996 708 825 165\n"
-            "Instagram: @onyx.store.kg",
+            "Instagram: [onyx.store.kg](https://instagram.com/onyx.store.kg)",
             parse_mode="Markdown",
             reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("🔙 Назад", callback_data="back_main")]])
         )
