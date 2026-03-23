@@ -1,0 +1,13 @@
+{
+  "men": [
+    {
+      "id": 1,
+      "name": "Алибке лох",
+      "description": "ЛОХ ЕЩЕ КАКОЙ",
+      "price": "1000",
+      "sizes": "S,M,L",
+      "photo": "AgACAgIAAxkBAAMTacDyAzlo6pG_wd8v70RziEn1i8oAAuwdaxt4hghKVfP61vASSwgBAAMCAAN5AAM6BA"
+    }
+  ],
+  "women": []
+}
