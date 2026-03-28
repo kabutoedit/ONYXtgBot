@@ -15,8 +15,17 @@ DB_FILE = "products.json"
 
 def load_db() -> dict:
     if os.path.exists(DB_FILE):
-        with open(DB_FILE, "r", encoding="utf-8") as f:
-            return json.load(f)
+        try:
+            with open(DB_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                # Миграция старой структуры men/women -> clothes
+                if "clothes" not in data:
+                    old_items = data.get("men", []) + data.get("women", [])
+                    data = {"clothes": old_items}
+                    save_db(data)
+                return data
+        except (json.JSONDecodeError, Exception):
+            pass
     return {"clothes": []}
 
 def save_db(db: dict):
@@ -94,14 +103,24 @@ async def button_handler(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
 
     # ── Навигация по страницам ──
     if data.startswith("page_"):
-        page = int(data.split("_")[1])
+        parts = data.split("_")
+        # Старый формат: page_men_0 или page_women_0 — игнорируем
+        if not parts[-1].isdigit():
+            await _show_catalog(query, ctx)
+            return
+        page = int(parts[-1])
         ctx.user_data["page"] = page
         await _show_catalog(query, ctx)
         return
 
     # ── Заказать ──
     if data.startswith("order_"):
-        page = int(data.split("_")[1])
+        parts = data.split("_")
+        # Старый формат: order_men_0 — берём последний элемент
+        if not parts[-1].isdigit():
+            await _show_catalog(query, ctx)
+            return
+        page = int(parts[-1])
         db = load_db()
         item = db["clothes"][page]
         ctx.user_data["order_item"] = item
